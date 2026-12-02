@@ -31,18 +31,45 @@ a{color:inherit}
 .wrap{max-width:var(--w);margin:0 auto}
 img,video{display:block;max-width:100%}
 
-/* hero */
-.hero{position:relative;padding-block:clamp(56px,10vw,120px) 48px;margin-left:calc(-1*max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1*max(16px, env(safe-area-inset-right, 0px)));
-  margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + clamp(56px,10vw,120px));overflow:hidden;
-  background:radial-gradient(60% 70% at 85% 10%, color-mix(in srgb,var(--klein) 55%, transparent), transparent 70%),
-             radial-gradient(45% 60% at 10% 100%, color-mix(in srgb,var(--pink) 40%, transparent), transparent 70%), var(--ink)}
-.hero .inner{max-width:var(--w);margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-.byline{font-size:14px;color:var(--muted);letter-spacing:.02em}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 48px;margin-top:clamp(48px,9vw,110px);align-items:start}
-.hero h1{margin:0;display:flex;align-items:center;gap:18px;font-weight:600;font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;line-height:1}
-.hero h1 img{width:clamp(72px,9vw,104px)}
-.thesis{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance;max-width:24ch}
-.roles{list-style:none;padding:0;margin:20px 0 0;color:var(--muted);font-size:15px;display:grid;gap:2px}
+/* hero: full-screen photo, logo + wordmark only */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#0b0a0d;
+  margin-left:calc(-1*max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1*max(16px, env(safe-area-inset-right, 0px)))}
+.hero-img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:62% 50%;will-change:transform;transform-origin:62% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(11,10,13,.85), rgba(11,10,13,0) 40%)}
+.hero-mark{position:absolute;z-index:2;left:max(32px, env(safe-area-inset-left, 0px));bottom:max(40px, env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
+.hero-mark img{width:clamp(90px,12vw,170px)}
+.hero-mark h1{margin:0;font-weight:600;font-size:clamp(64px,13vw,190px);letter-spacing:-.06em;line-height:.85}
+.scroll-cue{position:absolute;z-index:2;right:max(32px, env(safe-area-inset-right, 0px));bottom:max(48px, env(safe-area-inset-bottom, 0px));font-size:13px;color:var(--muted);letter-spacing:.08em;display:flex;align-items:center;gap:10px}
+.scroll-cue span{width:1px;height:46px;background:linear-gradient(var(--fg),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.intro{padding-block:clamp(64px,9vw,120px) 0}
+.thesis{margin:0;font-size:clamp(26px,3.4vw,44px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance;max-width:24ch}
+.roles{list-style:none;padding:0;margin:0;color:var(--muted);font-size:15px;display:grid;gap:2px}
+.reel{display:none}
+
+/* transitions (only when JS runs and motion is allowed) */
+.motion .hero-img{animation:heroIn 2.2s cubic-bezier(.2,.7,.1,1) both}
+.motion .hero-mark img{animation:spinIn 1.6s .35s cubic-bezier(.2,.8,.2,1) both}
+.motion .hero-mark h1{animation:riseIn 1.2s .55s cubic-bezier(.2,.8,.2,1) both}
+.motion .scroll-cue{animation:fadeIn 1s 1.4s both}
+@keyframes heroIn{from{transform:scale(1.18);filter:blur(10px) brightness(.4)}to{transform:scale(1);filter:none}}
+@keyframes spinIn{from{opacity:0;transform:rotate(-140deg) scale(.6)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(60px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 -10% 0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.motion [data-reveal]{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+.motion [data-reveal].in{opacity:1;transform:none}
+.motion [data-wipe]{clip-path:inset(12% 12% 12% 12% round 24px);transform:scale(1.04);transition:clip-path 1.3s cubic-bezier(.2,.7,.1,1),transform 1.3s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+.motion [data-wipe].in{clip-path:inset(0 0 0 0 round 14px);transform:none}
+.phones img{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.phones figure:hover img{transform:translateY(-12px) rotate(-1.5deg);box-shadow:0 40px 70px rgba(0,0,0,.6)}
+.card{transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s}
+.card:hover{transform:translateY(-6px);border-color:#3d3747}
+.palette div{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.palette div:hover{transform:translateY(-10px) scale(1.03)}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;left:0;top:0;
+  background:radial-gradient(circle, color-mix(in srgb,var(--pink) 22%, transparent), transparent 65%);transform:translate(-50%,-50%);opacity:0;transition:opacity .6s}
+.motion .glow{opacity:1}
+main{position:relative;z-index:1}
 
 /* section nav */
 .dots{position:fixed;left:max(14px, env(safe-area-inset-left, 0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
@@ -116,29 +143,29 @@ footer .meta{color:var(--muted);font-size:14px}
 </nav>
 
 <header class="hero">
-  <div class="inner">
-    <div class="byline">mi'lah clark · cd studio: digital product design · fall 2026</div>
-    <div class="hero-grid">
-      <h1><img src="img/logo.png" alt="">orbit</h1>
-      <div>
-        <p class="thesis">A mood-status app where your friends show up as auras, and breaks feel like something you take <em>together.</em></p>
-        <ul class="roles"><li>UX Design</li><li>Interaction Design</li><li>UI Design</li><li>Identity Design</li><li>System Design</li><li>Motion</li></ul>
-      </div>
-    </div>
-    <div class="reel"><img src="img/hero.jpg" alt="An iPhone showing the Orbit home screen, with friends as glowing auras, lying in a bed of magenta flowers" style="width:100%;height:100%;object-fit:cover"></div>
-  </div>
+  <img class="hero-img" src="img/hero.jpg" alt="An iPhone showing the Orbit home screen, with friends as glowing auras, propped in a bed of magenta flowers">
+  <div class="hero-mark"><img src="img/logo.png" alt=""><h1>orbit</h1></div>
+  <div class="scroll-cue" aria-hidden="true">scroll<span></span></div>
 </header>
+<div class="glow" aria-hidden="true"></div>
 
 <main class="wrap">
+  <section class="intro">
+    <div class="row">
+      <ul class="roles" data-reveal><li>UX Design</li><li>Interaction Design</li><li>UI Design</li><li>Identity Design</li><li>System Design</li><li>Motion</li></ul>
+      <p class="thesis" data-reveal style="--d:.1s">A mood-status app where your friends show up as auras, and breaks feel like something you take <em>together.</em></p>
+    </div>
+  </section>
+
   <div class="grid2">
-    <img src="img/f_12.jpg" alt="Hold-to-send screen with emoji bursting out of the phone">
-    <img src="img/f_19.jpg" alt="Friend aura tiles with the line check in on your favorite people">
-    <img src="img/f_37.5.jpg" alt="Orbs merged screen with the line you're not in it alone">
-    <img src="img/f_53.5.jpg" alt="Word card reading take five">
+    <img data-wipe src="img/f_12.jpg" alt="Hold-to-send screen with emoji bursting out of the phone">
+    <img data-wipe src="img/f_19.jpg" alt="Friend aura tiles with the line check in on your favorite people">
+    <img data-wipe src="img/f_37.5.jpg" alt="Orbs merged screen with the line you're not in it alone">
+    <img data-wipe src="img/f_53.5.jpg" alt="Word card reading take five">
   </div>
 
   <section id="problem">
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">problem</div>
       <div>
         <h2>Everyone posts their wins. Nobody posts that they're <em>drowning.</em></h2>
@@ -147,21 +174,21 @@ footer .meta{color:var(--muted);font-size:14px}
       </div>
     </div>
     <div class="cards">
-      <div class="card"><span class="swatch" style="background:var(--klein)"></span><h3>Always online, still alone</h3><p>Constant contact, very little real connection.</p></div>
-      <div class="card"><span class="swatch" style="background:var(--tang)"></span><h3>"I'm fine" on autopilot</h3><p>A sad post feels like too much, so most people say nothing.</p></div>
-      <div class="card"><span class="swatch" style="background:var(--citric)"></span><h3>Rest feels like falling behind</h3><p>Breaks feel lazy, so they don't happen.</p></div>
+      <div class="card" data-reveal><span class="swatch" style="background:var(--klein)"></span><h3>Always online, still alone</h3><p>Constant contact, very little real connection.</p></div>
+      <div class="card" data-reveal><span class="swatch" style="background:var(--tang)"></span><h3>"I'm fine" on autopilot</h3><p>A sad post feels like too much, so most people say nothing.</p></div>
+      <div class="card" data-reveal><span class="swatch" style="background:var(--citric)"></span><h3>Rest feels like falling behind</h3><p>Breaks feel lazy, so they don't happen.</p></div>
     </div>
   </section>
 
   <section>
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">how might we</div>
       <p class="hmw">make checking in on your people as <em>easy as a glance,</em> and make rest something you do <em>together?</em></p>
     </div>
   </section>
 
   <section id="users">
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">users</div>
       <div>
         <h2>Meet Zoe and Dev</h2>
@@ -169,13 +196,13 @@ footer .meta{color:var(--muted);font-size:14px}
       </div>
     </div>
     <div class="cards">
-      <div class="card"><div class="label">zoe, 19 · psych major, commuter</div><p class="quote">"Everyone posts their wins. Nobody posts that they're drowning."</p><p>Needs a ten-second way to say how she really feels, and rest that feels earned.</p></div>
-      <div class="card"><div class="label">dev, 21 · cs junior, RA</div><p class="quote">"Asking 'u ok?' feels so heavy. I just want to know without making it weird."</p><p>Needs a one-glance read on his circle and low-pressure ways to show up.</p></div>
+      <div class="card" data-reveal><div class="label">zoe, 19 · psych major, commuter</div><p class="quote">"Everyone posts their wins. Nobody posts that they're drowning."</p><p>Needs a ten-second way to say how she really feels, and rest that feels earned.</p></div>
+      <div class="card" data-reveal><div class="label">dev, 21 · cs junior, RA</div><p class="quote">"Asking 'u ok?' feels so heavy. I just want to know without making it weird."</p><p>Needs a one-glance read on his circle and low-pressure ways to show up.</p></div>
     </div>
   </section>
 
   <section id="solution">
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">solution</div>
       <div>
         <h2>Orbit + take five</h2>
@@ -183,27 +210,27 @@ footer .meta{color:var(--muted);font-size:14px}
       </div>
     </div>
     <div class="phones">
-      <figure><img src="img/s_home.jpg" alt="Orbit home with friend auras"><figcaption>your orbit</figcaption></figure>
-      <figure><img src="img/s_dragged.jpg" alt="Drag pad set to stressed"><figcaption>say how you feel</figcaption></figure>
-      <figure><img src="img/s_card.jpg" alt="Maya's friend card with reactions"><figcaption>show up</figcaption></figure>
-      <figure><img src="img/s_merge.jpg" alt="Orbs merged screen"><figcaption>orbs merge</figcaption></figure>
+      <figure data-reveal><img src="img/s_home.jpg" alt="Orbit home with friend auras"><figcaption>your orbit</figcaption></figure>
+      <figure data-reveal><img src="img/s_dragged.jpg" alt="Drag pad set to stressed"><figcaption>say how you feel</figcaption></figure>
+      <figure data-reveal><img src="img/s_card.jpg" alt="Maya's friend card with reactions"><figcaption>show up</figcaption></figure>
+      <figure data-reveal><img src="img/s_merge.jpg" alt="Orbs merged screen"><figcaption>orbs merge</figcaption></figure>
     </div>
     <div class="cards">
-      <div class="card"><span class="swatch" style="background:var(--aqua)"></span><h3>Mood auras</h3><p>Drag a color, add a "because…", hold to send. Ten seconds, close orbit only by default.</p></div>
-      <div class="card"><span class="swatch" style="background:var(--pink)"></span><h3>Send a vibe</h3><p>One tap on a friend's card. The whole screen fills with your emoji.</p></div>
-      <div class="card"><span class="swatch" style="background:var(--citric)"></span><h3>Take five</h3><p>Same side quest, different places. A timer, a photo or voice proof, then a merge.</p></div>
-      <div class="card"><span class="swatch" style="background:var(--tang)"></span><h3>Week in color</h3><p>A story-style recap of your moods, streaks and the friend you checked in on most.</p></div>
+      <div class="card" data-reveal><span class="swatch" style="background:var(--aqua)"></span><h3>Mood auras</h3><p>Drag a color, add a "because…", hold to send. Ten seconds, close orbit only by default.</p></div>
+      <div class="card" data-reveal><span class="swatch" style="background:var(--pink)"></span><h3>Send a vibe</h3><p>One tap on a friend's card. The whole screen fills with your emoji.</p></div>
+      <div class="card" data-reveal><span class="swatch" style="background:var(--citric)"></span><h3>Take five</h3><p>Same side quest, different places. A timer, a photo or voice proof, then a merge.</p></div>
+      <div class="card" data-reveal><span class="swatch" style="background:var(--tang)"></span><h3>Week in color</h3><p>A story-style recap of your moods, streaks and the friend you checked in on most.</p></div>
     </div>
     <div class="phones">
-      <figure><img src="img/s_quest.jpg" alt="Pick a side quest card stack"><figcaption>pick a side quest</figcaption></figure>
-      <figure><img src="img/s_timer.jpg" alt="Five minute timer"><figcaption>five minutes</figcaption></figure>
-      <figure><img src="img/s_proof.jpg" alt="Two polaroids of proof"><figcaption>swap the proof</figcaption></figure>
-      <figure><img src="img/s_recap.jpg" alt="Week in color recap"><figcaption>your week, in color</figcaption></figure>
+      <figure data-reveal><img src="img/s_quest.jpg" alt="Pick a side quest card stack"><figcaption>pick a side quest</figcaption></figure>
+      <figure data-reveal><img src="img/s_timer.jpg" alt="Five minute timer"><figcaption>five minutes</figcaption></figure>
+      <figure data-reveal><img src="img/s_proof.jpg" alt="Two polaroids of proof"><figcaption>swap the proof</figcaption></figure>
+      <figure data-reveal><img src="img/s_recap.jpg" alt="Week in color recap"><figcaption>your week, in color</figcaption></figure>
     </div>
   </section>
 
   <section id="brand">
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">brand</div>
       <div>
         <h2>Feelings are <em>colors.</em></h2>
@@ -211,7 +238,7 @@ footer .meta{color:var(--muted);font-size:14px}
         <p class="note">Motion system: one spring (stiffness 240, damping 19) for every tap and screen change, and one slow 2.2s drift for ambient auras.</p>
       </div>
     </div>
-    <div class="palette">
+    <div class="palette" data-reveal>
       <div style="background:var(--klein)">in my feels<small>#4100F5</small></div>
       <div style="background:var(--pink)">social<small>#F037A5</small></div>
       <div style="background:var(--tang)">stressed<small>#FF4632</small></div>
@@ -221,14 +248,14 @@ footer .meta{color:var(--muted);font-size:14px}
   </section>
 
   <section id="research">
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">usability findings</div>
       <div>
         <h2>What testing changed</h2>
         <p>Three moderated walkthroughs of the prototype, followed by an eight-card feature ranking.</p>
       </div>
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap" data-reveal>
       <table>
         <thead><tr><th>what we heard</th><th>what changed</th></tr></thead>
         <tbody>
@@ -242,19 +269,19 @@ footer .meta{color:var(--muted);font-size:14px}
   </section>
 
   <section id="ad">
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">the ad</div>
       <div>
         <h2>A bad week, a friend who notices, five minutes together</h2>
         <p>A 60-second spot that follows one story through the app instead of listing features.</p>
       </div>
     </div>
-    <div class="ad"><video src="orbit-ad.mp4" poster="img/f_2.5.jpg" controls playsinline preload="metadata" aria-label="Orbit ad with sound"></video></div>
+    <div class="ad" data-reveal><video src="orbit-ad.mp4" poster="img/f_2.5.jpg" controls playsinline preload="metadata" aria-label="Orbit ad with sound"></video></div>
     <p class="credit">Music: "On Repeat" by Marcus P. · bensound.com · License code: 0ZOH2WM6BMNAEHL7</p>
   </section>
 
   <section id="takeaways">
-    <div class="row">
+    <div class="row" data-reveal>
       <div class="label">takeaways</div>
       <div>
         <h2>What I learned</h2>
@@ -273,12 +300,36 @@ footer .meta{color:var(--muted);font-size:14px}
 
 <script>
 (() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // section dots
   const links = [...document.querySelectorAll('.dots a')];
-  const ids = links.map(a => a.getAttribute('href').slice(1));
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const el = document.querySelector(a.getAttribute('href')); if (el) io.observe(el); });
+  if (reduce || !('IntersectionObserver' in window)) return;
+  root.classList.add('motion');
+  // stagger siblings
+  document.querySelectorAll('.cards, .phones, .grid2').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--d', (i * 0.09) + 's')));
+  const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  document.querySelectorAll('[data-reveal],[data-wipe]').forEach(el => rv.observe(el));
+  // hero parallax + cursor glow
+  const img = document.querySelector('.hero-img'), mark = document.querySelector('.hero-mark'), glow = document.querySelector('.glow');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, h = innerHeight;
+      if (y < h * 1.2) {
+        img.style.transform = `translateY(${y * 0.35}px) scale(${1 + y / h * 0.08})`;
+        mark.style.transform = `translateY(${y * -0.15}px)`; mark.style.opacity = Math.max(0, 1 - y / (h * 0.7));
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+  img.addEventListener('animationend', () => { img.style.animation = 'none'; }, { once: true });
+  addEventListener('pointermove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }, { passive: true });
 })();
 </script>
 
