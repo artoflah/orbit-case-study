@@ -34,7 +34,7 @@ img,video{display:block;max-width:100%}
 /* hero: full-screen photo, logo + wordmark only */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#0b0a0d;
   margin-left:calc(-1*max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1*max(16px, env(safe-area-inset-right, 0px)))}
-.hero-img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:62% 50%;will-change:transform;transform-origin:62% 50%}
+.hero-img{position:absolute;inset:-4% 0;width:100%;height:108%;object-fit:cover;object-position:82% 30%;will-change:transform;transform-origin:82% 30%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(11,10,13,.85), rgba(11,10,13,0) 40%)}
 .hero-mark{position:absolute;z-index:2;left:max(32px, env(safe-area-inset-left, 0px));bottom:max(40px, env(safe-area-inset-bottom, 0px));display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
 .hero-mark img{width:clamp(90px,12vw,170px)}
@@ -143,7 +143,7 @@ footer .meta{color:var(--muted);font-size:14px}
 </nav>
 
 <header class="hero">
-  <img class="hero-img" src="img/hero.jpg" alt="An iPhone showing the Orbit home screen, with friends as glowing auras, propped in a bed of magenta flowers">
+  <img class="hero-img" src="img/hero.jpg" alt="A woman in a pink cardigan holding up a phone showing the Orbit home screen, with friends as glowing auras">
   <div class="hero-mark"><img src="img/logo.png" alt=""><h1>orbit</h1></div>
   <div class="scroll-cue" aria-hidden="true">scroll<span></span></div>
 </header>
