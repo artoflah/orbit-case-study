@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Orbit: a Gen Z mood-status app where your friends show up as auras. Case study by mi'lah clark.">
+<meta property="og:title" content="Orbit Case Study">
+<meta property="og:image" content="img/poster.jpg">
+<title>Orbit Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
+<style>
+/* layout: narrow editorial column, label | text rows, full-bleed image grids; one dark brand world */
+:root{
+  color-scheme: dark;
+  --ink:#0b0a0d; --ink-2:#141219; --line:#2a2632;
+  --fg:#f3f1f6; --muted:#a19cab; --faint:#6f6a79;
+  --pink:#f037a5; --klein:#4100f5; --tang:#ff4632; --aqua:#9bf0e1; --citric:#cdf564;
+  --sans:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Instrument Serif", Georgia, "Times New Roman", serif;
+  --w: 1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--ink);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+em,.it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto}
+img,video{display:block;max-width:100%}
+
+/* hero */
+.hero{position:relative;padding-block:clamp(56px,10vw,120px) 48px;margin-left:calc(-1*max(16px, env(safe-area-inset-left, 0px)));margin-right:calc(-1*max(16px, env(safe-area-inset-right, 0px)));
+  margin-top:calc(-1 * env(safe-area-inset-top, 0px));padding-top:calc(env(safe-area-inset-top, 0px) + clamp(56px,10vw,120px));overflow:hidden;
+  background:radial-gradient(60% 70% at 85% 10%, color-mix(in srgb,var(--klein) 55%, transparent), transparent 70%),
+             radial-gradient(45% 60% at 10% 100%, color-mix(in srgb,var(--pink) 40%, transparent), transparent 70%), var(--ink)}
+.hero .inner{max-width:var(--w);margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.byline{font-size:14px;color:var(--muted);letter-spacing:.02em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 48px;margin-top:clamp(48px,9vw,110px);align-items:start}
+.hero h1{margin:0;display:flex;align-items:center;gap:18px;font-weight:600;font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;line-height:1}
+.hero h1 img{width:clamp(72px,9vw,104px)}
+.thesis{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.25;letter-spacing:-.02em;text-wrap:balance;max-width:24ch}
+.roles{list-style:none;padding:0;margin:20px 0 0;color:var(--muted);font-size:15px;display:grid;gap:2px}
+
+/* section nav */
+.dots{position:fixed;left:max(14px, env(safe-area-inset-left, 0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+.dots a{width:8px;height:8px;border-radius:50%;background:var(--line);display:block;transition:background .2s,transform .2s}
+.dots a:hover,.dots a:focus-visible{background:var(--fg);transform:scale(1.3);outline:none}
+.dots a.on{background:var(--pink)}
+@media (max-width:900px){.dots{display:none}}
+
+/* media */
+.reel{margin-top:40px;border-radius:20px;overflow:hidden;background:var(--ink-2);aspect-ratio:16/9;max-width:100%}
+.reel video{width:100%;height:100%;object-fit:cover}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.grid2 img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:28px}
+.phones figure{margin:0}
+.phones img{width:100%;border-radius:clamp(14px,2.4vw,30px);border:1px solid var(--line);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.phones figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+@media (max-width:700px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}}
+
+/* text rows */
+section{padding-block:clamp(56px,8vw,96px) 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px 48px}
+.label{font-size:14px;color:var(--faint);letter-spacing:.04em;text-transform:lowercase}
+.row h2{margin:0 0 14px;font-size:clamp(26px,3.2vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+.row p{margin:0 0 14px;max-width:62ch;color:#d9d5df}
+.row p.big{font-size:clamp(20px,2.2vw,24px);line-height:1.35;color:var(--fg);letter-spacing:-.01em}
+.note{font-size:15px;color:var(--muted);border-left:1px solid var(--line);padding-left:16px}
+@media (max-width:760px){.row{grid-template-columns:1fr}}
+
+.hmw{margin:0;font-size:clamp(30px,4.6vw,56px);line-height:1.08;letter-spacing:-.035em;font-weight:600;text-wrap:balance;max-width:20ch}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:28px}
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.card h3{margin:10px 0 8px;font-size:21px;font-weight:600;letter-spacing:-.02em}
+.card p{margin:0;font-size:15.5px;color:var(--muted)}
+.swatch{width:14px;height:14px;border-radius:50%;display:inline-block}
+
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.8vw,32px);line-height:1.2;margin:14px 0}
+.palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:24px}
+.palette div{aspect-ratio:3/4;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:600;color:#0b0a0d}
+.palette div:nth-child(-n+2){color:#fff}
+.palette small{display:block;font-weight:400;opacity:.75;font-variant-numeric:tabular-nums}
+
+.table-wrap{overflow-x:auto;margin-top:24px;border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--faint);font-size:13px;letter-spacing:.05em;text-transform:lowercase}
+tr:last-child td{border-bottom:0}
+
+.ad{margin-top:28px;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:100%}
+.ad video{width:100%;height:100%}
+.credit{font-size:13px;color:var(--faint);margin-top:12px;font-variant-numeric:tabular-nums}
+
+footer{padding-block:110px 64px;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;border-top:1px solid var(--line);margin-top:110px}
+footer .end{font-size:clamp(34px,5vw,60px);font-weight:600;letter-spacing:-.04em;line-height:1}
+footer .meta{color:var(--muted);font-size:14px}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+</style>
+</head>
+<body>
+
+
+<nav class="dots" aria-label="Jump to section">
+  <a href="#problem" aria-label="Problem"></a>
+  <a href="#users" aria-label="Users"></a>
+  <a href="#solution" aria-label="Solution"></a>
+  <a href="#brand" aria-label="Brand"></a>
+  <a href="#research" aria-label="Research"></a>
+  <a href="#ad" aria-label="The ad"></a>
+  <a href="#takeaways" aria-label="Takeaways"></a>
+</nav>
+
+<header class="hero">
+  <div class="inner">
+    <div class="byline">mi'lah clark · cd studio: digital product design · fall 2026</div>
+    <div class="hero-grid">
+      <h1><img src="img/logo.png" alt="">orbit</h1>
+      <div>
+        <p class="thesis">A mood-status app where your friends show up as auras, and breaks feel like something you take <em>together.</em></p>
+        <ul class="roles"><li>UX Design</li><li>Interaction Design</li><li>UI Design</li><li>Identity Design</li><li>System Design</li><li>Motion</li></ul>
+      </div>
+    </div>
+    <div class="reel"><video src="orbit-ad.mp4" poster="img/poster.jpg" autoplay muted loop playsinline aria-label="Orbit ad, muted preview"></video></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid2">
+    <img src="img/f_12.jpg" alt="Hold-to-send screen with emoji bursting out of the phone">
+    <img src="img/f_19.jpg" alt="Friend aura tiles with the line check in on your favorite people">
+    <img src="img/f_37.5.jpg" alt="Orbs merged screen with the line you're not in it alone">
+    <img src="img/f_53.5.jpg" alt="Word card reading take five">
+  </div>
+
+  <section id="problem">
+    <div class="row">
+      <div class="label">problem</div>
+      <div>
+        <h2>Everyone posts their wins. Nobody posts that they're <em>drowning.</em></h2>
+        <p class="big">Gen Z is the most connected generation and one of the loneliest. Group chats are loud, but almost nobody actually checks in.</p>
+        <p>Saying you're not okay feels heavy, so people default to "i'm fine." And when students are stressed, resting feels like falling behind, so they skip breaks and burn out quietly.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="swatch" style="background:var(--klein)"></span><h3>Always online, still alone</h3><p>Constant contact, very little real connection.</p></div>
+      <div class="card"><span class="swatch" style="background:var(--tang)"></span><h3>"I'm fine" on autopilot</h3><p>A sad post feels like too much, so most people say nothing.</p></div>
+      <div class="card"><span class="swatch" style="background:var(--citric)"></span><h3>Rest feels like falling behind</h3><p>Breaks feel lazy, so they don't happen.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="row">
+      <div class="label">how might we</div>
+      <p class="hmw">make checking in on your people as <em>easy as a glance,</em> and make rest something you do <em>together?</em></p>
+    </div>
+  </section>
+
+  <section id="users">
+    <div class="row">
+      <div class="label">users</div>
+      <div>
+        <h2>Meet Zoe and Dev</h2>
+        <p>College students, 18 to 24, with friend groups split across campuses.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="label">zoe, 19 · psych major, commuter</div><p class="quote">"Everyone posts their wins. Nobody posts that they're drowning."</p><p>Needs a ten-second way to say how she really feels, and rest that feels earned.</p></div>
+      <div class="card"><div class="label">dev, 21 · cs junior, RA</div><p class="quote">"Asking 'u ok?' feels so heavy. I just want to know without making it weird."</p><p>Needs a one-glance read on his circle and low-pressure ways to show up.</p></div>
+    </div>
+  </section>
+
+  <section id="solution">
+    <div class="row">
+      <div class="label">solution</div>
+      <div>
+        <h2>Orbit + take five</h2>
+        <p class="big">Your friends float around you as auras. Their color is their mood. When someone's having a week, a friend can invite them to a five-minute side quest. You each do it wherever you are, swap proof, and your orbs merge.</p>
+      </div>
+    </div>
+    <div class="phones">
+      <figure><img src="img/s_home.jpg" alt="Orbit home with friend auras"><figcaption>your orbit</figcaption></figure>
+      <figure><img src="img/s_dragged.jpg" alt="Drag pad set to stressed"><figcaption>say how you feel</figcaption></figure>
+      <figure><img src="img/s_card.jpg" alt="Maya's friend card with reactions"><figcaption>show up</figcaption></figure>
+      <figure><img src="img/s_merge.jpg" alt="Orbs merged screen"><figcaption>orbs merge</figcaption></figure>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="swatch" style="background:var(--aqua)"></span><h3>Mood auras</h3><p>Drag a color, add a "because…", hold to send. Ten seconds, close orbit only by default.</p></div>
+      <div class="card"><span class="swatch" style="background:var(--pink)"></span><h3>Send a vibe</h3><p>One tap on a friend's card. The whole screen fills with your emoji.</p></div>
+      <div class="card"><span class="swatch" style="background:var(--citric)"></span><h3>Take five</h3><p>Same side quest, different places. A timer, a photo or voice proof, then a merge.</p></div>
+      <div class="card"><span class="swatch" style="background:var(--tang)"></span><h3>Week in color</h3><p>A story-style recap of your moods, streaks and the friend you checked in on most.</p></div>
+    </div>
+    <div class="phones">
+      <figure><img src="img/s_quest.jpg" alt="Pick a side quest card stack"><figcaption>pick a side quest</figcaption></figure>
+      <figure><img src="img/s_timer.jpg" alt="Five minute timer"><figcaption>five minutes</figcaption></figure>
+      <figure><img src="img/s_proof.jpg" alt="Two polaroids of proof"><figcaption>swap the proof</figcaption></figure>
+      <figure><img src="img/s_recap.jpg" alt="Week in color recap"><figcaption>your week, in color</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="brand">
+    <div class="row">
+      <div class="label">brand</div>
+      <div>
+        <h2>Feelings are <em>colors.</em></h2>
+        <p>The mark is two friends on one orbit. The big node is you, the small one is someone in your orbit, and the soft joins are the connection. Saturated mood colors sit on ink, so every color means a feeling. Type pairs a clear grotesk with a soft editorial italic.</p>
+        <p class="note">Motion system: one spring (stiffness 240, damping 19) for every tap and screen change, and one slow 2.2s drift for ambient auras.</p>
+      </div>
+    </div>
+    <div class="palette">
+      <div style="background:var(--klein)">in my feels<small>#4100F5</small></div>
+      <div style="background:var(--pink)">social<small>#F037A5</small></div>
+      <div style="background:var(--tang)">stressed<small>#FF4632</small></div>
+      <div style="background:var(--aqua)">chill<small>#9BF0E1</small></div>
+      <div style="background:var(--citric)">hyped<small>#CDF564</small></div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="row">
+      <div class="label">usability findings</div>
+      <div>
+        <h2>What testing changed</h2>
+        <p>Three moderated walkthroughs of the prototype, followed by an eight-card feature ranking.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>what we heard</th><th>what changed</th></tr></thead>
+        <tbody>
+          <tr><td>Everyone asked who would see their vibe before sending.</td><td>A "close orbit · 6 friends" chip on the send button.</td></tr>
+          <tr><td>"Pull up" got missed; "send a vibe" got tapped.</td><td>Pull up becomes the main button on a stressed friend's card.</td></tr>
+          <tr><td>"Because…" was skipped, then missed.</td><td>Quick-pick starters: exams, work, family, idk.</td></tr>
+          <tr><td>Video proof read as "film your face."</td><td>Camera opens on photo, with "skip proof" always visible.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="ad">
+    <div class="row">
+      <div class="label">the ad</div>
+      <div>
+        <h2>A bad week, a friend who notices, five minutes together</h2>
+        <p>A 60-second spot that follows one story through the app instead of listing features.</p>
+      </div>
+    </div>
+    <div class="ad"><video src="orbit-ad.mp4" poster="img/f_2.5.jpg" controls playsinline preload="metadata" aria-label="Orbit ad with sound"></video></div>
+    <p class="credit">Music: "On Repeat" by Marcus P. · bensound.com · License code: 0ZOH2WM6BMNAEHL7</p>
+  </section>
+
+  <section id="takeaways">
+    <div class="row">
+      <div class="label">takeaways</div>
+      <div>
+        <h2>What I learned</h2>
+        <p><strong>Story beats features.</strong> The ad and the app both got better once they followed one person through one bad day.</p>
+        <p><strong>Privacy is part of the interaction.</strong> People share honestly only when they can see exactly who will see it.</p>
+        <p><strong>Small motion carries emotion.</strong> A single shared spring made the whole app feel soft and consistent, and the orb merge became the moment people remembered.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="end">see how your people are <em>really</em> doing.</div>
+    <div class="meta">orbit · mi'lah clark · 2026</div>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.dots a')];
+  const ids = links.map(a => a.getAttribute('href').slice(1));
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+</script>
+
+</body>
+</html>
